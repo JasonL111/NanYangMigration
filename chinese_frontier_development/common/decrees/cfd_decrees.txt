@@ -1,0 +1,17 @@
+cfd_frontier_settlement = {
+    texture = "gfx/interface/icons/decree/cfd_frontier_settlement.dds"
+    country_trigger = { cfd_is_chinese_country = yes }
+    state_trigger = { cfd_can_target_state = yes }
+    modifier = { state_migration_pull_mult = 2.0 }
+    cost = 50
+    ai_weight = { value = 0 }
+}
+
+cfd_cultural_integration = {
+    texture = "gfx/interface/icons/decree/cfd_cultural_integration.dds"
+    country_trigger = { cfd_is_chinese_country = yes }
+    state_trigger = { cfd_can_target_state = yes }
+    modifier = { state_assimilation_mult = 10.0 }
+    cost = 50
+    ai_weight = { value = 0 }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "中华开拓 · Chinese Frontier Development",
+  "id": "chinese_frontier_development",
+  "version": "1.0.0",
+  "supported_game_version": "1.15.3",
+  "short_description": "Two state decrees for China: Frontier Settlement and Cultural Integration.",
+  "tags": ["Gameplay"],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
+  }
+}
