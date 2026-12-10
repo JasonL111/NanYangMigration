@@ -47,3 +47,10 @@ Windows 可对 ZIP 使用 PowerShell `Get-FileHash -Algorithm SHA256`，与相�
 
 - [公司一览与安装](chinese_industrial_enterprises/README.md) · [原生脚本参考](chinese_industrial_enterprises/docs/NATIVE_SCRIPT_REFERENCE.md) · [验证报告](chinese_industrial_enterprises/docs/VALIDATION.md)
 - [中华实业安装包](chinese_industrial_enterprises.zip) · [SHA-256](chinese_industrial_enterprises.zip.sha256)
+
+## 中华开拓 / Chinese Frontier Development
+
+**1.0.0**（Victoria 3 **1.15.3**）。为中国新增「移民实边」和「文教归化」两项州级法令，每项基础消耗 50 权威力。可单独安装。
+
+- [安装与验收](chinese_frontier_development/README.md) · [原生脚本参考](chinese_frontier_development/docs/NATIVE_SCRIPT_REFERENCE.md) · [验证报告](chinese_frontier_development/docs/VALIDATION.md)
+- [中华开拓安装包](chinese_frontier_development.zip) · [SHA-256](chinese_frontier_development.zip.sha256)
