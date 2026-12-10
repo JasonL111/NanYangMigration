@@ -9,7 +9,7 @@
 | `texture`、`country_trigger`、`state_trigger`、`modifier`、`cost`、`ai_weight` | `game/common/decrees/00_decree.txt`。`decree_promote_social_mobility` 使用两个作用域的触发器，并省略 `unlocking_technologies`。`decree_emergency_relief` 定义 `cost = 50`。 |
 | `state_migration_pull_mult` | `decree_greener_grass_campaign` 使用 `0.25`，即 +25%。同版 `docs/modifiers.log` 中掩码为 `state`，原版修正类型标记 `percent = yes`。中华开拓只写 `2.0`，即 +200%，省去原版法令的固定数值项 `state_migration_pull_add`。 |
 | `state_assimilation_mult` | `decree_promote_national_values` 使用 `0.5`，即 +50%。同版掩码为 `state` 且 `percent = yes`。这里用 `10.0`，即 +1000%。该原版法令另使用允许文化故乡同化、允许没有当地目标文化时同化及改信等修正。中华开拓只选同化倍率。 |
-| `owner`、`country_definition`、`global_var`、`custom_tooltip`、`trigger_if`、`exists` | `docs/event_targets.log` 与 `docs/triggers.log`。`owner` 将 State 转到 Country。原版法令在 State 条件内读取 `owner`，在 AI 权重中读取 `scope:country`。State 条件是否也总能访问这个命名作用域待实机核实。 |
+| `owner`、`country_definition`、`global_var`、`custom_tooltip` | `docs/event_targets.log` 与 `docs/triggers.log`。State 的 `owner` 链接返回 Country。1.15.3 的 `decree_promote_social_mobility` 在 `state_trigger` 中用 `owner ?= { … }`。同版快照 18 项法令中有 17 项含 `state_trigger`，这些条件均未引用 `scope:country`。原版部分 `ai_weight` 引用该命名作用域。 |
 | `cd:CHI`、`chinese_central_government` | `game/common/country_formation` 有 `CHI` 的成立定义，`history/countries/chi - china.txt` 有 `c:CHI` 的历史档。`game/common/journal_entries/00_reunify_china.txt` 的 `je_reunify_china` 识别中央政府指针及 `c:CHI`，完成后清除旧指针。法令按 Country Definition 判断 `CHI`，据此覆盖不同政府体制和指针清除后的中国。普通军阀、分裂势力和仅有汉主流文化的外国无额外资格。 |
 | 基础费用、状态、添加、移除、替换 | 概念本地化 `concept_decree_desc` 说明持续消耗权威力和撤销时移除效果。`decree_cost` 是 State 的实际成本链接，`state_decree_cost_mult` 是原版修正。`docs/effects.log` 记录 `add_decree`、`remove_decree`、`replace_decree` 支持 Country/State，`has_decree` 支持 State。Mod 由原版界面管理，无自定义 Effect。 |
 | POP 同化 | `game/common/defines/00_defines.txt` 的 `NPops` 默认禁止在该 POP 的文化故乡同化。`concept_assimilation_desc` 说明文化接纳、文化故乡、激进派及未整合州因素。保留原版合资格 POP 的目标选择，包括多个主流文化。资料不足以重建引擎在多个合格目标之间的完整排序。 |
@@ -25,5 +25,5 @@ git -C /tmp/modding-digests checkout d77a1c02e69ce377d9d2a613118f5b29c266a165
 git clone --filter=blob:none --sparse https://github.com/jakeOmega/Vic3TimelineExtended.git /tmp/cfd-vanilla
 git -C /tmp/cfd-vanilla sparse-checkout set vanilla_parsed
 git -C /tmp/cfd-vanilla checkout 394f46380f0a47d65ae28eb8ad13f609fedd1648
-python3 chinese_frontier_development/tools/test_mod.py --base origin/main --native   /tmp/modding-digests/1.15.3 /tmp/cfd-vanilla/vanilla_parsed
+python3 chinese_frontier_development/tools/test_mod.py --base 3e9eab05b052ceed91b052dacf4a1ee06eb664e4 --native /tmp/modding-digests/1.15.3 /tmp/cfd-vanilla/vanilla_parsed
 ```

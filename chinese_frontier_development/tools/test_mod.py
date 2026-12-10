@@ -74,10 +74,9 @@ class State:
 class Conditions:
     """Evaluate only the predicate forms used here on supplied test scopes."""
 
-    def __init__(self, triggers, central=None, issuer=None):
+    def __init__(self, triggers, central=None):
         self.triggers = triggers
         self.central = central
-        self.issuer = issuer
 
     def all(self, block, scope):
         return all(self.evaluate(key, op, value, scope) for key, op, value in block)
@@ -89,11 +88,6 @@ class Conditions:
             return any(self.evaluate(k, o, v, scope) for k, o, v in value)
         if key == "custom_tooltip":
             return self.all([(k, o, v) for k, o, v in value if k != "text"], scope)
-        if key == "trigger_if":
-            (limit_key, _, limit), *body = value
-            if limit_key != "limit":
-                raise ValueError("Expected a conditional trigger limit")
-            return not self.all(limit, scope) or self.all(body, scope)
         if key in self.triggers and value == "yes":
             return self.all(self.triggers[key], scope)
         if isinstance(scope, Country):
@@ -103,13 +97,8 @@ class Conditions:
                 return self.central is not None
             if (key, op, value) == ("global_var:chinese_central_government", "?=", "this"):
                 return self.central is not None and scope.identity == self.central.identity
-        if isinstance(scope, State):
-            if (key, op) == ("owner", "?="):
-                return self.all(value, scope.owner)
-            if (key, op, value) == ("exists", "=", "scope:country"):
-                return self.issuer is not None
-            if (key, op, value) == ("owner", "=", "scope:country"):
-                return scope.owner.identity == self.issuer.identity
+        if isinstance(scope, State) and (key, op) == ("owner", "?="):
+            return self.all(value, scope.owner)
         raise ValueError(f"Unsupported predicate or scope: {(key, op, value, scope)!r}")
 
 
@@ -178,18 +167,13 @@ class ModTest(unittest.TestCase):
         foreign = State(Country("subject", "cd:GBR", primary_cultures=("han",)), split_region="split")
         central = Country("successor", "cd:TPG")
         other_successor = State(central)
+        model = Conditions(self.triggers, central=central)
         for name, decree in self.definitions.items():
-            model = Conditions(self.triggers, central=central, issuer=self.qing)
-            for state in domestic, overseas, china_split:
+            for state in domestic, overseas, china_split, other_successor:
                 self.assertTrue(model.all(decree["state_trigger"], state))
-            for state in foreign, other_successor:
-                self.assertFalse(model.all(decree["state_trigger"], state))
-            no_issuer = Conditions(self.triggers, central=central)
-            self.assertTrue(no_issuer.all(decree["state_trigger"], china_split))
-            self.assertFalse(no_issuer.all(decree["state_trigger"], foreign))
-            foreign_issuer = Conditions(self.triggers, central=central, issuer=foreign.owner)
-            self.assertFalse(foreign_issuer.all(decree["country_trigger"], foreign.owner))
-            self.assertFalse(foreign_issuer.all(decree["state_trigger"], china_split))
+            self.assertFalse(model.all(decree["state_trigger"], foreign))
+            self.assertTrue(model.all(decree["country_trigger"], self.qing))
+            self.assertFalse(model.all(decree["country_trigger"], foreign.owner))
 
             # A native decree has a single State attachment. This exercise models
             # that contract and checks the loaded modifier set before and after.
@@ -200,7 +184,7 @@ class ModTest(unittest.TestCase):
                 for key, value in fields(self.definitions[decree_id]["modifier"]).items()
             }
             self.assertEqual(len(modifiers(china_split)), 1)
-            for state in domestic, overseas, foreign:
+            for state in domestic, overseas, foreign, other_successor:
                 self.assertEqual(modifiers(state), {})
             active[china_split].remove(name)
             self.assertEqual(modifiers(china_split), {})
@@ -285,6 +269,7 @@ class ModTest(unittest.TestCase):
         mobility = vanilla["decree_promote_social_mobility"][1]
         self.assertIn("country_trigger", mobility)
         self.assertIn("state_trigger", mobility)
+        self.assertIn('"owner": ["?=",', json.dumps(mobility["state_trigger"]))
         self.assertNotIn("unlocking_technologies", mobility)
         self.assertEqual(vanilla["decree_emergency_relief"][1]["cost"], ["=", "50"])
         official_examples = ("decree_greener_grass_campaign", "decree_promote_national_values")
@@ -304,12 +289,12 @@ class ModTest(unittest.TestCase):
         if OPTIONS.base is None:
             self.skipTest("Pass --base to check against a repository revision")
         git = lambda *args: subprocess.check_output(("git", "-C", str(MOD.parent), *args))
-        edited = git("diff", "--name-only", "-z", OPTIONS.base).decode().strip("\0").split("\0")
+        edited = git("diff", "--no-renames", "--name-only", "-z", OPTIONS.base, "--").decode().split("\0")
         untracked = git("ls-files", "--others", "--exclude-standard", "-z").decode().strip("\0").split("\0")
         changed = set(edited + untracked) - {""}
         allowed = {
             "README.md", ARCHIVE.name, ARCHIVE.with_suffix(".zip.sha256").name,
-            *(f"dev/{MOD.name}/art/{name}.svg" for name in DECREES),
+            *(f"{MOD.name}/art/{name}.svg" for name in DECREES),
             *source_files(),
         }
         self.assertFalse(changed - allowed, sorted(changed - allowed))

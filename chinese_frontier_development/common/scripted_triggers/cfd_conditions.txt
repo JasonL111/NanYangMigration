@@ -19,11 +19,4 @@ cfd_can_target_state = {
         text = cfd_chinese_state_owner_tt
         owner ?= { cfd_is_chinese_country = yes }
     }
-    trigger_if = {
-        limit = { exists = scope:country }
-        custom_tooltip = {
-            text = cfd_state_owned_by_issuer_tt
-            owner = scope:country
-        }
-    }
 }

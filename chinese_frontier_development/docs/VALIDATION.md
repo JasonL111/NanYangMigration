@@ -14,10 +14,10 @@
 ```sh
 python3 -B chinese_frontier_development/tools/package_mod.py
 python3 -B chinese_frontier_development/tools/package_mod.py --check
-python3 -B chinese_frontier_development/tools/test_mod.py --base origin/main --native /tmp/cfd-digests/1.15.3 /tmp/cfd-reference/vanilla_parsed
+python3 -B chinese_frontier_development/tools/test_mod.py --base 3e9eab05b052ceed91b052dacf4a1ee06eb664e4 --native /tmp/cfd-digests/1.15.3 /tmp/cfd-reference/vanilla_parsed
 unzip -t chinese_frontier_development.zip
 sha256sum -c chinese_frontier_development.zip.sha256
 git diff --check origin/main
 ```
 
-关注两个同具中国资格的政权之间出现附庸关系的情况。若原版 State 条件未提供 `scope:country`，脚本只可确定该州的所有者具有中国资格。另需观察真实引擎是否在 AI 接管时保留既有法令。 [本地独立与联合验收](../README.md#安装与验收)
+国家条件检查引擎传入的 Country，州条件检查实际州所有者资格。两项检查独立。附庸界面的颁布国绑定，以及两个同具中国资格的政权形成宗主与附庸时的所有权行为，须通过实机核实。另需观察真实引擎是否在 AI 接管时保留既有法令。 [本地独立与联合验收](../README.md#安装与验收)

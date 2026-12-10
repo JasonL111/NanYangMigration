@@ -17,20 +17,20 @@
 2. 暂时仅启用中华开拓，从主菜单确认游戏版本为 1.15.3，开一个大清测试档。用政治视角的法令菜单找到两项法令，核对中文或英文名称、图标和基础权威力 50。记录各州已有费用修正。
 3. 在广东的大清地块逐个启用并核对两项州修正。同一州可尝试同时启用两项。以广东葡萄牙地块和未施令的另一个大清州对照。查看人口界面的文化资格、宗教和职业，留意本来就会发生的人口流动。
 4. 保存测试档，退出再重载，检查两项法令、权威支出与对应修正。逐个撤销，再次保存并重载，确认各自的修正均已消失。检查用户数据目录的 `logs/error.log` 是否有 `cfd_` 或法令、DDS 相关错误。
-5. 用独立测试档验证共和/社会主义中国、原版指定的中央政府和不具资格的外国。对附庸州先用拥有 Vassalization III 的原版普通法令验证界面允许施令，再分别用外国宗主→中国附庸、中国宗主→外国附庸测试，记录发布方、州所有者及谁支付权威力。用另一个档观察 AI 接管后已有法令及 AI 自行颁布的情况。
+5. 用独立测试档验证共和/社会主义中国、原版指定的中央政府和不具资格的外国。对附庸州先用拥有 Vassalization III 的原版普通法令验证界面允许施令，再分别用外国宗主→中国附庸、中国宗主→外国附庸测试，记录发布方、州所有者及谁支付权威力。若测试档中两个不同政权均具中国资格且形成宗主与附庸关系，也用普通界面复查此组合。用另一个档观察 AI 接管后已有法令及 AI 自行颁布的情况。
 6. 用另一个播放集同时启用仓库中五个 Mod 并重复步骤 2 至 4。也可用双 Mod 独立档让兰芳通过《动员侨民》取得汉主流文化，再检查兰芳仍无两项法令资格。
 
 云环境未安装真实 1.15.3 引擎。实机加载、AI、附庸州及存读档列在验收范围。 [验证报告](docs/VALIDATION.md)
 
 ## 测试与打包
 
-从仓库根目录运行。开发工具需要 Python 3.10 或以上。
+从仓库根目录运行。开发工具需要 Python 3.10 或以上。仓库隔离测试使用中华开拓加入前的固定提交，合并后仍可复查。
 
 ```sh
-python3 chinese_frontier_development/tools/test_mod.py --sources-only --base origin/main
+python3 chinese_frontier_development/tools/test_mod.py --sources-only --base 3e9eab05b052ceed91b052dacf4a1ee06eb664e4
 python3 chinese_frontier_development/tools/package_mod.py
 python3 chinese_frontier_development/tools/package_mod.py --check
-python3 chinese_frontier_development/tools/test_mod.py --base origin/main
+python3 chinese_frontier_development/tools/test_mod.py --base 3e9eab05b052ceed91b052dacf4a1ee06eb664e4
 sha256sum -c chinese_frontier_development.zip.sha256
 ```
 
